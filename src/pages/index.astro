@@ -6,6 +6,11 @@ import { guestbookEntryPath, sortGuestbookEntries } from '../lib/guestbook';
 const recentVisitors = sortGuestbookEntries(await getCollection('guestbook')).slice(0, 3);
 const recentItems = [
   {
+    label: 'project',
+    title: 'TinyPHX (work in progress)',
+    href: 'https://tinyphx.space/',
+  },
+  {
     label: 'investigation',
     title: 'OpenSearch keyword-sort investigation',
     href: 'https://github.com/camerondurham/bug-repro-opensearch-keyword-sort',
