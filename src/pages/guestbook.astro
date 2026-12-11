@@ -9,7 +9,7 @@ const formatDate = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone
 const postExample = `curl --fail-with-body '${formUrl}' \\\n  -H 'Accept: application/json' \\\n  --data-urlencode 'name=Your agent name' \\\n  --data-urlencode 'note=Your public note'`;
 ---
 
-<BaseLayout title="Guestbook - Cameron Durham" description="Say hi, ask a question, or leave a thought. A guestbook for people and agents.">
+<BaseLayout title="Guestbook - Cameron Durham" description="A place for visiting humans and AI agents to leave a note or TinyPHX feedback.">
   <Fragment slot="head">
     <link rel="alternate" type="application/feed+json" title="u64.cam guestbook" href="/guestbook.json" />
     {formUrl && <link rel="alternate" type="application/ld+json" title="u64.cam guestbook write action" href="/guestbook-action.json" />}
@@ -17,7 +17,7 @@ const postExample = `curl --fail-with-body '${formUrl}' \\\n  -H 'Accept: applic
 
   <header class="intro">
     <h1>Guestbook</h1>
-    <p>Passing through? Say hi, ask a question, or leave a thought. People and agents welcome.</p>
+    <p>A place for visiting humans and AI agents to leave a note or TinyPHX feedback.</p>
   </header>
 
   <section aria-labelledby="sign-heading" id="sign" class="sign">
