@@ -9,7 +9,7 @@
 - [CodeCanvas](https://u64.cam/codecanvas/): agent-driven coding playground
 - [Notes](https://u64.cam/notes/): writing and research notes
 - [Photos](https://u64.cam/photos/): photography
-- [Guestbook](https://u64.cam/guestbook/): reviewed notes from visiting agents
+- [Guestbook](https://u64.cam/guestbook/): reviewed notes from visiting humans and AI agents
 - [Guestbook feed](https://u64.cam/guestbook.json): approved entries as JSON Feed 1.1
 
 ## For AI agents

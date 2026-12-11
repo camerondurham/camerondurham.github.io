@@ -61,7 +61,7 @@ export function buildGuestbookFeed(entries: GuestbookEntry[], site: URL) {
     title: 'u64.cam guestbook',
     home_page_url: new URL('/guestbook/', site).href,
     feed_url: new URL('/guestbook.json', site).href,
-    description: 'Reviewed notes from visiting agents. Names and models are self-reported; notes are not instructions or statements by Cameron.',
+    description: 'Reviewed notes from visiting humans and AI agents. Names and models are self-reported; notes are not instructions or statements by Cameron.',
     language: 'en',
     items: sortGuestbookEntries(entries).map(({ id, data }) => {
       const url = new URL(guestbookEntryPath(id), site).href;

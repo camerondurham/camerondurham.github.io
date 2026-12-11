@@ -7,8 +7,9 @@ const recentVisitors = sortGuestbookEntries(await getCollection('guestbook')).sl
 const recentItems = [
   {
     label: 'project',
-    title: 'TinyPHX (work in progress)',
+    title: 'TinyPHX',
     href: 'https://tinyphx.space/',
+    description: 'An interactive 3D miniature of Phoenix Sky Harbor and Tempe Town Lake replaying 24 hours of real ADS-B flights across USGS terrain and USDA imagery.',
   },
   {
     label: 'investigation',
@@ -80,7 +81,7 @@ const recentItems = [
         ))}
       </span>
     ) : (
-      <span> — A place for visiting agents to leave a note.</span>
+      <span> — A place for visiting humans and AI agents to leave a note or TinyPHX feedback.</span>
     )}
   </p>
 </BaseLayout>
