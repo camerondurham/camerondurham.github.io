@@ -81,18 +81,18 @@ Pushes to `main` branch auto-deploy to production.
 
 ```
 src/
-├── components/     # Nav, Search
+├── components/     # Navigation, photos, notes and search
 ├── content/        # Markdown content collections
-│   ├── posts/      # Blog posts
+│   ├── posts/      # Notes
 │   ├── projects/   # Projects
 │   └── photos/     # Photo gallery
 ├── layouts/        # BaseLayout
 └── pages/          # Routes
-    ├── posts/      # /posts, /posts/[slug]
+    ├── notes/      # /notes, /notes/[slug]
     ├── 404.astro
     ├── index.astro
     ├── photos.astro
-    ├── projects.astro
+    ├── work.astro
     └── rss.xml.ts
 ```
 
@@ -123,19 +123,23 @@ title: "Project Name"
 date: "2025-01-01"
 description: "What it does"
 weight: 1
+section: "projects"
 link: "https://github.com/..."
 ---
 ```
 
+The Work page groups projects by `section` (either `projects` or `open-source`, the default). Entries with `status: "hidden"` are omitted from the Work page and the generated text index.
+
 ### New Photo
 
-Create `src/content/photos/my-photo.md`:
+Put the image in `src/assets/photos/` and create `src/content/photos/my-photo.md`. Astro generates responsive images for the homepage and gallery. The lowest weight appears first.
 
 ```markdown
 ---
 title: "Photo Title"
-description: "Description"
-image_url: "https://..."
+description: "Place or series"
+alt: "Describe the photograph"
+image: "../../assets/photos/my-photo.jpg"
 link: "https://..."
 weight: 1
 ---

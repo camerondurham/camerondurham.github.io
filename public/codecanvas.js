@@ -4,11 +4,9 @@ const root = document.querySelector('[data-codecanvas-runner]');
     const apiBaseUrl = 'https://runner.fly.dev';
     const languageSelect = root.querySelector('[data-language]');
     const sourceInput = root.querySelector('[data-source]');
-    const sourceMeta = root.querySelector('[data-source-meta]');
     const runButton = root.querySelector('[data-run]');
     const resetButton = root.querySelector('[data-reset]');
     const output = root.querySelector('[data-output]');
-    const statusDot = root.querySelector('[data-status-dot]');
     const statusLabel = root.querySelector('[data-status-label]');
     const outputTabs = Array.from(root.querySelectorAll('[data-output-tab]'));
 
@@ -39,7 +37,7 @@ const root = document.querySelector('[data-codecanvas-runner]');
 
     const normalizeLanguage = (language) => language.trim().toLowerCase();
     const setStatus = (kind, label) => {
-      statusDot.dataset.status = kind;
+      statusLabel.dataset.status = kind;
       statusLabel.textContent = label;
     };
 
@@ -53,8 +51,7 @@ const root = document.querySelector('[data-codecanvas-runner]');
     const renderActiveOutput = () => {
       outputTabs.forEach((tab) => {
         const isActive = tab.dataset.outputTab === state.activeOutput;
-        tab.classList.toggle('active', isActive);
-        tab.setAttribute('aria-selected', String(isActive));
+        tab.setAttribute('aria-pressed', String(isActive));
       });
       output.dataset.activeOutput = state.activeOutput;
       output.textContent = state.outputs[state.activeOutput] || '';
@@ -68,7 +65,6 @@ const root = document.querySelector('[data-codecanvas-runner]');
     const applyExample = () => {
       const language = languageSelect.value || 'bash';
       sourceInput.value = exampleFor(language);
-      sourceMeta.textContent = language;
     };
 
     const resetOutputs = () => {
@@ -112,6 +108,8 @@ const root = document.querySelector('[data-codecanvas-runner]');
         languageSelect.value = preferred;
         languageSelect.disabled = false;
         applyExample();
+        runButton.disabled = false;
+        resetButton.disabled = false;
         setStatus('ready', 'Ready');
       } catch (error) {
         const message = error instanceof Error ? error.message : 'unknown request error';
@@ -125,6 +123,7 @@ const root = document.querySelector('[data-codecanvas-runner]');
 
     const runCode = async () => {
       runButton.disabled = true;
+      resetButton.disabled = true;
       languageSelect.disabled = true;
       resetOutputs();
       setStatus('loading', 'Running');
@@ -159,6 +158,7 @@ const root = document.querySelector('[data-codecanvas-runner]');
       } finally {
         renderActiveOutput();
         runButton.disabled = false;
+        resetButton.disabled = false;
         languageSelect.disabled = state.languages.length === 0;
       }
     };
@@ -170,16 +170,15 @@ const root = document.querySelector('[data-codecanvas-runner]');
       });
     });
 
-    languageSelect.addEventListener('change', () => {
-      resetOutputs();
-      applyExample();
-    });
-    resetButton.addEventListener('click', () => {
+    const resetEditor = () => {
       resetOutputs();
       applyExample();
       state.activeOutput = 'stdout';
       renderActiveOutput();
-    });
+      setStatus('ready', 'Ready');
+    };
+    languageSelect.addEventListener('change', resetEditor);
+    resetButton.addEventListener('click', resetEditor);
     runButton.addEventListener('click', () => {
       void runCode();
     });

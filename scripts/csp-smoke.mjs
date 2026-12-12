@@ -109,6 +109,8 @@ try {
   });
 
   await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
+  await page.getByRole('button', { name: 'Next photo' }).click();
+  await page.locator('figure').nth(1).waitFor({ state: 'visible' });
   await page.locator('[data-theme-toggle]').click();
   await page.waitForFunction(() => document.documentElement.classList.contains('dark'));
 

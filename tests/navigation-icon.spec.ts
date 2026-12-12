@@ -1,14 +1,19 @@
 import { test, expect } from '@playwright/test';
 
-test('header omits notes while notes and favicon remain available', async ({ page, request }) => {
+test('navigation separates primary sections from footer links and retains the favicon', async ({ page, request }) => {
   for (const width of [375, 1280]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/');
-    await expect(page.locator('nav').getByRole('link', { name: '/notes' })).toHaveCount(0);
-    await expect(page.locator('nav').getByRole('link', { name: '/work' })).toHaveAttribute('href', '/work/');
-    await expect(page.locator('nav').getByRole('link', { name: '/codecanvas' })).toHaveAttribute('href', '/codecanvas/');
-    await expect(page.locator('nav').getByRole('link', { name: '/photos' })).toHaveAttribute('href', '/photos/');
-    await expect(page.locator('nav').getByRole('link', { name: '/guestbook' })).toHaveAttribute('href', '/guestbook/');
+    const main = page.getByRole('navigation', { name: 'Main' });
+    for (const label of ['Work', 'Photos', 'Guestbook']) {
+      await expect(main.getByRole('link', { name: label })).toHaveAttribute('href', `/${label.toLowerCase()}/`);
+    }
+    for (const label of ['Notes', 'CodeCanvas']) {
+      await expect(main.getByRole('link', { name: label })).toHaveCount(0);
+      const footerLink = page.getByRole('contentinfo').getByRole('link', { name: label });
+      await expect(footerLink).toBeVisible();
+      await expect(footerLink).toHaveAttribute('href', `/${label.toLowerCase()}/`);
+    }
   }
   expect((await request.get('/notes/')).status()).toBe(200);
   for (const [selector, type] of [['link[rel="icon"][type="image/svg+xml"]', 'image/svg+xml'], ['link[rel="icon"][href="/favicon.ico"]', 'image/']] as const) {
