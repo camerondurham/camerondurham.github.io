@@ -107,7 +107,7 @@ const root = document.querySelector('[data-codecanvas-runner]');
         const preferred = state.languages.includes('bash') ? 'bash' : state.languages[0];
         languageSelect.value = preferred;
         languageSelect.disabled = false;
-        applyExample();
+        if (!sourceInput.value) applyExample();
         runButton.disabled = false;
         resetButton.disabled = false;
         setStatus('ready', 'Ready');
