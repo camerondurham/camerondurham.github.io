@@ -81,6 +81,16 @@ test('the featured photo and gallery still work without scripts', async ({ brows
   await page.close();
 });
 
+test('photo controls skip an unavailable image in either direction', async ({ page }) => {
+  await page.route('**/_astro/architecture-1*.webp', route => route.abort());
+  await page.goto('/');
+  const photo = page.locator('figure:visible cite');
+  await page.getByRole('button', { name: 'Next photo' }).click();
+  await expect(photo).toHaveText('Cliffs of Moher');
+  await page.getByRole('button', { name: 'Previous photo' }).click();
+  await expect(photo).toHaveText('Twilight Epiphany');
+});
+
 test('a slow photo cannot replace a more recent selection', async ({ page }) => {
   const gate = Promise.withResolvers<void>();
   await page.route('**/_astro/architecture-1*.webp', async route => {

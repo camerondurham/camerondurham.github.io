@@ -8,23 +8,27 @@
   const [prev, next] = controls.querySelectorAll('button');
   let current = 0;
   let requested = 0;
+  let latest = 0;
   async function step(direction) {
-    // Keep the current photograph in place until the next one is ready.
-    requested = (requested + direction + slides.length) % slides.length;
-    const index = requested;
-    const image = slides[index].querySelector('img');
-    image.loading = 'eager';
-    try {
-      await image.decode();
-    } catch {
-      if (requested === index) requested = current;
-      return;
+    const request = ++latest;
+    // Skip failed images, stopping if we loop back to the visible photograph.
+    while (request === latest) {
+      requested = (requested + direction + slides.length) % slides.length;
+      if (requested === current) return;
+      const image = slides[requested].querySelector('img');
+      image.loading = 'eager';
+      try {
+        await image.decode();
+        break;
+      } catch {
+        continue;
+      }
     }
-    if (index !== requested || index === current) return;
+    if (request !== latest) return;
 
     const moveFocus = slides[current].contains(document.activeElement);
     slides[current].hidden = true;
-    current = index;
+    current = requested;
     slides[current].hidden = false;
     if (moveFocus) slides[current].querySelector('a').focus({ preventScroll: true });
   }
