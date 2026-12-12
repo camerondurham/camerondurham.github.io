@@ -17,21 +17,23 @@ const atAmazon = (await getCollection('impact'))
       !projects.some(project => project.link === url)),
   }));
 
+// Preserve bookmarks from the previous Work page, including its former Shipped section.
+const firstShipped = projects.find(project => project.status === 'shipped');
 const sections = [
-  { title: 'Projects', items: projects.filter(project => project.section === 'projects') },
-  { title: 'At Amazon', items: atAmazon },
-  { title: 'Open source', items: projects.filter(project => project.section === 'open-source') },
+  { id: 'current-heading', title: 'Projects', items: projects.filter(project => project.section === 'projects') },
+  { id: 'impact-heading', title: 'At Amazon', items: atAmazon },
+  { id: 'selected-heading', title: 'Open source', items: projects.filter(project => project.section === 'open-source') },
 ];
 ---
 
 <BaseLayout title="Work | Cameron Durham" description="My software projects, work on Amazon Seller Central and open source contributions.">
   <h1>Work</h1>
   {sections.map(section => section.items.length > 0 && (
-    <section>
-      <h2>{section.title}</h2>
+    <section aria-labelledby={section.id}>
+      <h2 id={section.id}>{section.title}</h2>
       {section.items.map(item => (
         <article>
-          <h3>
+          <h3 id={item === firstShipped ? 'shipped-heading' : undefined}>
             {'link' in item && item.link ? <a href={item.link}>{item.title}</a> : item.title}
             {'period' in item && item.period && <time>{item.period}</time>}
           </h3>
@@ -50,6 +52,7 @@ const sections = [
 <style>
 section { margin-top: 3rem; }
 section:first-of-type { margin-top: 1.75rem; }
+h2, h3 { scroll-margin-top: 1.5rem; }
 
 h2 {
   font: 0.9375rem/1.5 var(--sans);

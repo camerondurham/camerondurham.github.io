@@ -6,11 +6,12 @@ import { guestbookEntryPath, sortGuestbookEntries } from '../lib/guestbook';
 
 const visitors = (await getCollection('guestbook')).filter(entry => entry.id !== 'cam-tinyphx-welcome');
 const recentVisitors = sortGuestbookEntries(visitors).slice(0, 3);
-const intro = 'I’m Cam. I work on search and indexing for Amazon Seller Central.';
 ---
 
-<BaseLayout description={`${intro} Here are some things I’ve made, photos I’ve taken and notes I keep.`}>
-  <p class="intro">{intro}</p>
+<BaseLayout description="I’m Cam. I work on search and indexing for Amazon Seller Central. Here are some things I’ve made, photos I’ve taken and notes I keep.">
+  <p class="intro">
+    I’m Cam. I work on <a href="/work/#impact-heading">search and indexing</a> for Amazon Seller Central.
+  </p>
 
   <PhotoRoll />
 

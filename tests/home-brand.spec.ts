@@ -34,6 +34,24 @@ test('homepage introduces Cam and links to his photographs, projects and notes',
   await expect(work).toContainText('ADS-B');
 });
 
+test('the intro links to Amazon work and previous Work bookmarks still land on their content', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto('/');
+  await page.getByRole('link', { name: 'search and indexing' }).click();
+  await expect(page).toHaveURL(/\/work\/#impact-heading$/);
+  await expect(page.locator(':target')).toHaveText('At Amazon');
+  await expect(page.locator(':target')).toBeInViewport();
+  for (const [id, label] of [
+    ['current-heading', 'Projects'],
+    ['selected-heading', 'Open source'],
+    ['shipped-heading', 'A new chat in Kiro CLI'],
+  ]) {
+    await page.goto('/work/#' + id);
+    await expect(page.locator(':target')).toHaveText(label);
+    await expect(page.locator(':target')).toBeInViewport();
+  }
+});
+
 test('home links and name still fit on a narrow phone with enlarged text', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto('/');
