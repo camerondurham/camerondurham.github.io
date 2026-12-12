@@ -1,8 +1,9 @@
 ---
-title: "traffic demo"
+title: "Traffic demo"
 date: "2026-08-02"
-description: "An interactive, YAML-backed architecture map that puts service topology, runtime traffic, health, deployments, and control intent in one operator view."
-weight: 0
+description: "An interactive map of how services talk to each other. Change the topology in YAML and watch where the traffic goes."
+weight: 2
+section: "projects"
 status: "selected"
 link: "https://traffic-demo.u64.cam/"
 links:

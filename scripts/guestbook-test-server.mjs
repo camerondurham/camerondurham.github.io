@@ -75,7 +75,7 @@ function clean() {
 
 async function copyWorkspace() {
   // Copy only build inputs: never .env files, Git history, or prior test reports.
-  for (const path of ['src', 'public', 'tsconfig.json', 'package.json']) {
+  for (const path of ['src', 'public', 'content/posts/assets', 'tsconfig.json', 'package.json']) {
     await cp(join(repoRoot, path), join(workspace, path), { recursive: true });
   }
   await cp(join(repoRoot, 'astro.config.mjs'), join(workspace, 'astro.base.config.mjs'));
@@ -126,8 +126,8 @@ async function main() {
   }
   await run(astroCli, 'build');
   await run(pagefindCli, '--site', 'dist');
-  // Playwright owns the readiness check; an unexpected preview exit is a failure.
-  await run(astroCli, 'preview', '--host', '127.0.0.1', '--port', String(port));
+  // Keep Astro in the foreground so Playwright owns this isolated preview's lifetime.
+  await run(astroCli, 'preview', '--ignore-lock', '--host', '127.0.0.1', '--port', String(port));
   throw new Error('Astro preview stopped unexpectedly');
 }
 

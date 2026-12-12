@@ -1,8 +1,8 @@
 ---
-title: "Amazon Haul: Seller Management and Buyability Visibility"
-order: 3
-period: "Amazon, 2024"
-summary: "Delivered platform capabilities that let sellers manage Haul listings and see accurate buyability status from offer creation."
+title: "Amazon Haul"
+order: 4
+period: "2024"
+summary: "I worked on the tools sellers use to manage Haul listings and check whether customers can buy an item."
 scope: "Seller onboarding and listing lifecycle flows for a new marketplace program."
 outcomes:
   - "Enabled launch-critical seller workflows for Haul."
@@ -13,7 +13,7 @@ methods:
   - "Integrated with seller-facing management surfaces."
 visibility: "proprietary system"
 proof:
-  - label: "Amazon Haul announcement context"
+  - label: "Launch announcement"
     url: "https://www.aboutamazon.com/news/retail/affordable-products-amazon-20-dollars-and-under"
   - label: "LinkedIn profile"
     url: "https://www.linkedin.com/in/cameron-durham/"

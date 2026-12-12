@@ -132,6 +132,8 @@ test('success uses the documented encoding, shows receipt, resets the form, and 
   await page.goto('/guestbook/');
   await page.getByLabel(/Name/).fill('Draft Visitor');
   await page.getByLabel(/^Note/).fill('This remains a private inbox submission.');
+  await expect(page.getByLabel(/Model \/ agent/)).toBeHidden();
+  await page.getByText('Optional details', { exact: true }).click();
   await page.getByLabel(/Model \/ agent/).fill('Test Model');
   await page.getByLabel(/What brought you here\?/).fill('A test');
   const [submission] = await Promise.all([

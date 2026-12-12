@@ -1,61 +1,23 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Search from '../../components/Search.astro';
-import { getCollection } from 'astro:content';
+import NoteList from '../../components/NoteList.astro';
 
-const notes = (await getCollection('posts')).sort((a, b) =>
-  new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
-);
-const tags = [...new Set(notes.flatMap((note) => note.data.tags))].sort();
+const notes = (await getCollection('posts')).sort((a, b) => b.data.date.localeCompare(a.data.date));
 ---
 
-<BaseLayout title="Notes | Cameron Durham">
+<BaseLayout title="Notes | Cameron Durham" description="My personal notes and logs.">
   <h1>Notes</h1>
-  <Search placeholder="Search notes..." scopePrefix="/notes/" />
-
-  {tags.length > 0 && (
-    <div class="all-tags">
-      {tags.map((tag) => (
-        <a href={`/notes/tags/${tag}`} class="tag">
-          {tag}
-        </a>
-      ))}
-    </div>
-  )}
-
-  <div class="notes-list">
-    {notes.map(note => (
-      <article class="note-item">
-        <h2><a href={`/notes/${note.id}`}>{note.data.title}</a></h2>
-        <time datetime={note.data.date}>{note.data.date}</time>
-        {note.data.summary && <p>{note.data.summary}</p>}
-        {note.data.tags.length > 0 && (
-          <div class="tags">
-            {note.data.tags.map(tag => <a href={`/notes/tags/${tag}`} class="tag">{tag}</a>)}
-          </div>
-        )}
-      </article>
-    ))}
+  <Search placeholder="Search notes" scopePrefix="/notes/" />
+  <div class="archive">
+    <NoteList notes={notes} />
+    <a href="/notes/tags/">Browse by tag</a>
   </div>
 </BaseLayout>
 
 <style>
-.all-tags { margin: 0 0 1.5rem 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.notes-list { display: flex; flex-direction: column; gap: 2rem; }
-.note-item { border-bottom: 1px solid var(--border-color); padding-bottom: 2rem; }
-.note-item:last-child { border-bottom: none; }
-.note-item h2 { margin-bottom: 0.5rem; }
-.note-item h2::before { content: none; }
-.note-item time { display: block; margin-bottom: 0.75rem; }
-.tags { margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.tag {
-  background: var(--bg-1);
-  border: 1px solid var(--border-color);
-  border-radius: 4px;
-  padding: 0.15rem 0.45rem;
-  font-size: 0.8rem;
-  color: var(--text-1);
-  border-bottom: none !important;
-}
-.tag:hover { background: var(--primary-color); color: var(--hover-color); }
+.archive > a { font: 0.9375rem/1.5 var(--sans); color: var(--text-1); }
+:global(#search-results:not(:empty)) { margin-top: 2rem; }
+:global(#search:has(#search-results:not(:empty))) ~ .archive { display: none; }
 </style>

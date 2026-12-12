@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  photo: CollectionEntry<'photos'>;
+  first: boolean;
+  preview?: boolean;
+}
+
+const { photo: { id, data }, first, preview = false } = Astro.props;
+const portrait = data.image.height > data.image.width;
+---
+
+<figure id={id} class:list={{ portrait, preview }} hidden={preview && !first}>
+  <a href={preview ? `/photos/#${id}` : data.link}
+    aria-label={preview ? `View ${data.title} in Photos` : `View ${data.title} on Unsplash`}>
+    <Image
+      src={data.image}
+      alt={data.alt}
+      widths={[480, 768, 1080, 1280]}
+      sizes={!preview && portrait
+        ? '(max-width: 35rem) 88vw, (max-width: 42rem) calc(50vw - 2.5rem), 18.5rem'
+        : '(max-width: 34rem) 88vw, (max-width: 42rem) calc(100vw - 4rem), 38rem'}
+      quality={84}
+      priority={first}
+    />
+  </a>
+  <figcaption>
+    <cite>{data.title}</cite>
+    <span>{data.description}</span>
+  </figcaption>
+</figure>
+
+<style>
+figure { grid-column: 1 / -1; scroll-margin-top: 2rem; }
+a { display: block; }
+img { width: 100%; }
+figcaption {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 0.5rem;
+  padding-top: 0.75rem;
+  color: var(--text-2);
+  font: 0.8125rem/1.5 var(--sans);
+}
+cite { color: var(--text-0); font-style: normal; }
+a:hover + figcaption cite { color: var(--primary-color); }
+@media (min-width: 35rem) {
+  .portrait { grid-column: span 1; }
+}
+
+.preview img { aspect-ratio: 1.93; object-fit: cover; }
+.preview#twilight-epiphany img { object-position: center 65%; }
+.preview#architecture-1 img { object-position: center 46%; }
+.preview#landscape-1 img { object-position: center top; }
+.preview#still-4 img { object-position: center 92%; }
+.preview#sphere img { object-position: center 80%; }
+.preview figcaption { padding-right: 80px; min-height: 44px; }
+@media (max-width: 34rem) {
+  .preview img { aspect-ratio: 1.8; }
+  .preview figcaption, .preview cite { display: block; }
+}
+</style>

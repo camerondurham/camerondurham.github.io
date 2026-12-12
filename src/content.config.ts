@@ -1,4 +1,5 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 import { guestbookEntryId, guestbookEntrySchema } from './lib/guestbook';
 
@@ -19,12 +20,13 @@ const projects = defineCollection({
     date: z.string().optional(),
     description: z.string().optional(),
     weight: z.number(),
+    section: z.enum(['projects', 'open-source']).default('open-source'),
     status: z.enum(['current', 'shipped', 'selected', 'hidden']).default('selected'),
     link: z.string().optional(),
     links: z.array(
       z.object({
         label: z.string(),
-        url: z.string().url(),
+        url: z.url(),
       })
     ).default([]),
   }),
@@ -32,10 +34,11 @@ const projects = defineCollection({
 
 const photos = defineCollection({
   loader: glob({ base: './src/content/photos', pattern: '**/[^_]*.md' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string(),
-    image_url: z.string(),
+    alt: z.string(),
+    image: image(),
     link: z.string(),
     weight: z.number(),
   }),
@@ -55,7 +58,7 @@ const impact = defineCollection({
     proof: z.array(
       z.object({
         label: z.string(),
-        url: z.string().url(),
+        url: z.url(),
       })
     ).default([]),
   }),

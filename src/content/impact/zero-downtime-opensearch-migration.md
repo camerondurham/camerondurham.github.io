@@ -1,8 +1,8 @@
 ---
-title: "Zero-Downtime Migration Across 60 OpenSearch Clusters"
+title: "Moving 60 OpenSearch clusters"
 order: 1
-period: "Amazon, 2025"
-summary: "Led a staged migration of 1PB+ search data while maintaining availability and improving latency."
+period: "2025"
+summary: "I led a migration of more than a petabyte of search data. The clusters stayed online throughout the move, and queries got faster."
 scope: "56B seller listings, 8.7M partners, multi-region traffic; sustained approximately 5K read TPS and approximately 200K write TPS during a 2-day migration window."
 outcomes:
   - "Completed migration with zero client downtime."

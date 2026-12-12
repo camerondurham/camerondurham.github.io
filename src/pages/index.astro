@@ -1,155 +1,48 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PhotoRoll from '../components/PhotoRoll.astro';
 import { guestbookEntryPath, sortGuestbookEntries } from '../lib/guestbook';
 
-const recentVisitors = sortGuestbookEntries(await getCollection('guestbook')).slice(0, 3);
-const recentItems = [
-  {
-    label: 'project',
-    title: 'TinyPHX',
-    href: 'https://tinyphx.space/',
-    description: 'An interactive 3D miniature of Phoenix Sky Harbor and Tempe Town Lake replaying 24 hours of real ADS-B flights across USGS terrain and USDA imagery.',
-  },
-  {
-    label: 'investigation',
-    title: 'OpenSearch keyword-sort investigation',
-    href: 'https://github.com/camerondurham/bug-repro-opensearch-keyword-sort',
-    description: 'A benchmark comparing keyword-sort performance across five OpenSearch releases using synthetic data.',
-  },
-  {
-    label: 'contribution',
-    title: 'Preserving shard routing during OpenSearch migrations',
-    href: 'https://github.com/opensearch-project/opensearch-migrations/issues/1465',
-    description: 'Investigated and reported lost routing metadata that concentrated migration writes on fewer shards. Maintainers resolved the report with a merged fix and regression tests.',
-  },
-  {
-    label: 'project',
-    title: 'traffic demo',
-    href: 'https://traffic-demo.u64.cam/',
-    description: 'A YAML-backed operator console for architecture topology, runtime overlays, and control intent.',
-  },
-  {
-    label: 'project',
-    title: 'CodeCanvas',
-    href: 'https://github.com/camerondurham/codecanvas',
-    description: 'A Go remote code executor with an API server, CLI, and browser frontend that runs user code as a non-root user in a Docker container.',
-  },
-  {
-    label: 'note',
-    title: 'Polestar 2 Ownership Notes',
-    href: '/notes/ps2/',
-    description: 'Maintenance notes and upgrades for my 2022 Polestar 2.',
-  },
-  {
-    label: 'photos',
-    title: 'Recent photos',
-    href: '/photos/',
-    description: 'Photos I’ve taken.',
-  },
-];
+const visitors = (await getCollection('guestbook')).filter(entry => entry.id !== 'cam-tinyphx-welcome');
+const recentVisitors = sortGuestbookEntries(visitors).slice(0, 3);
 ---
 
-<BaseLayout title="Cameron Durham" description="Cameron Durham - SDE II at Amazon">
-  <section class="hero">
-    <h1 class="visually-hidden">cam</h1>
-    <p>
-      I work on search and indexing for Seller Central listing experiences, including OpenSearch migrations and search performance.
-    </p>
-  </section>
+<BaseLayout description="I’m Cam. I work on search and indexing for Amazon Seller Central. Here are some things I’ve made, photos I’ve taken and notes I keep.">
+  <p class="intro">
+    I’m Cam. I work on <a href="/work/#impact-heading">search and indexing</a> for Amazon Seller Central.
+  </p>
 
-  <section class="recent" aria-labelledby="recent-heading">
-    <h2 id="recent-heading">Recent</h2>
-    <div class="recent-list">
-      {recentItems.map(item => (
-        <a href={item.href} class="recent-item">
-          <span class="label">{item.label}</span>
-          <span class="title">{item.title}</span>
-          {item.description && <span class="description">{item.description}</span>}
-        </a>
-      ))}
-    </div>
-  </section>
+  <PhotoRoll />
 
-  <p class="recent-visitors">
-    <a href="/guestbook/">Guestbook</a>
-    {recentVisitors.length ? (
+  <p>
+    I watch planes land at Sky Harbor from my office above Tempe Town Lake.
+    I built <a href="https://tinyphx.space/">TinyPHX</a> to replay a day of those flights in miniature.
+  </p>
+  <p class="logs">
+    I keep a <a href="/notes/coffee/">coffee log</a> and <a href="/notes/ps2/">notes on my Polestar 2</a>.
+  </p>
+
+  {recentVisitors.length > 0 && (
+    <p class="recent-visitors">
+      Recent <a href="/guestbook/">guestbook</a> entries from
       <span data-pagefind-ignore>
-        {' — Recent visitors: '}
         {recentVisitors.map((entry, index) => (
           <Fragment>{index > 0 && ', '}<a href={guestbookEntryPath(entry.id)}>{entry.data.name}</a></Fragment>
         ))}
       </span>
-    ) : (
-      <span> — A place for visiting humans and AI agents to leave a note or TinyPHX feedback.</span>
-    )}
-  </p>
+    </p>
+  )}
 </BaseLayout>
 
 <style>
-.hero { margin: 1.5rem 0; }
-.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-.hero h1::before,
-.recent h2::before { content: none; }
-.hero p { max-width: 64ch; font-size: 1rem; }
-
-.recent h2 {
-  font-size: 1rem;
-  margin: 0 0 0.75rem;
+p { text-wrap: pretty; }
+.intro {
+  font-size: 1.125rem;
+  text-wrap: balance;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
 }
-
-.recent-list {
-  border-top: 1px solid var(--border-color);
-  display: grid;
-}
-
-.recent-item {
-  border-bottom: 1px solid var(--border-color);
-  display: grid;
-  gap: 0.25rem 1rem;
-  grid-template-columns: 9rem minmax(0, 1fr);
-  padding: 0.85rem 0;
-}
-
-.recent-item:hover {
-  background: transparent;
-  color: inherit;
-}
-
-.recent-item:hover .title {
-  color: var(--primary-color);
-}
-
-.label {
-  color: var(--text-2);
-  font-family: var(--mono-text-font);
-  font-size: 0.8rem;
-}
-
-.title {
-  font-weight: 600;
-}
-
-.description {
-  color: var(--text-1);
-  grid-column: 2;
-}
-
-.recent-visitors {
-  margin: 1.5rem 0 2.5rem;
-  color: var(--text-1);
-  font-size: 0.85rem;
-  font-family: var(--mono-text-font);
-  overflow-wrap: anywhere;
-}
-
-@media (max-width: 640px) {
-  .recent-item {
-    grid-template-columns: 1fr;
-  }
-
-  .description {
-    grid-column: 1;
-  }
-}
+.logs a { display: inline-block; max-width: 100%; }
+.recent-visitors { font: 0.9375rem/1.5 var(--sans); color: var(--text-2); }
 </style>
