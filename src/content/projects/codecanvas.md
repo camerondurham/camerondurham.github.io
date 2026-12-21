@@ -1,7 +1,11 @@
 ---
 title: "CodeCanvas"
-description: "Remote code executor server, frontend, and CLI that runs user code as a non-root user in a Docker container."
+description: "Run a snippet from your browser or the command line. The Go server runs each program as a non-root user in Docker."
 weight: 1
+section: "projects"
 status: "selected"
-link: "https://github.com/camerondurham/codecanvas"
+link: "/codecanvas/"
+links:
+  - label: "Source"
+    url: "https://github.com/camerondurham/codecanvas"
 ---

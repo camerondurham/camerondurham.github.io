@@ -1,8 +1,8 @@
 ---
-title: "Traffic Prioritization Reduced Seller-Visible Ingestion Delay by 80%"
+title: "Faster listing updates"
 order: 2
-period: "Amazon, 2025"
-summary: "Designed a schema-driven prioritization layer so seller-facing updates remained fast during heavy backfills."
+period: "2025"
+summary: "I gave seller edits priority over bulk backfills. The 99th-percentile delay for listing updates fell by 80%."
 scope: "Ingestion pipelines supporting seller contribution updates and backfill workloads."
 outcomes:
   - "Reduced p99 seller-facing delay from 90 minutes to 18 minutes."

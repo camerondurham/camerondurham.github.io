@@ -1,0 +1,54 @@
+---
+import Photograph from './Photograph.astro';
+import { getCollection } from 'astro:content';
+
+const photos = (await getCollection('photos')).sort((a, b) => a.data.weight - b.data.weight);
+---
+
+{photos.length > 0 && (
+  <section class="roll" aria-label="Photographs">
+    <div aria-live="polite" aria-atomic="true">
+      {photos.map((photo, i) => <Photograph photo={photo} first={i === 0} preview />)}
+    </div>
+    <div class="controls" hidden>
+      <button type="button" aria-label="Previous photo">
+        <svg width="18" height="18" viewBox="0 0 22 20" aria-hidden="true">
+          <path d="M20 10H2m7-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </button>
+      <button type="button" aria-label="Next photo">
+        <svg width="18" height="18" viewBox="0 0 22 20" aria-hidden="true">
+          <path d="M2 10H20m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+)}
+
+<script is:inline src="/photo-roll.js"></script>
+
+<style>
+.roll {
+  position: relative;
+  margin: 1.5rem 0;
+}
+
+.controls:not([hidden]) {
+  position: absolute;
+  bottom: 0;
+  right: -13px;
+  display: flex;
+}
+button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  touch-action: manipulation;
+}
+button:hover { color: var(--primary-color); }
+
+@media (max-width: 34rem) {
+  .controls:not([hidden]) { bottom: 0.2rem; }
+}
+</style>

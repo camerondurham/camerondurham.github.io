@@ -2,200 +2,83 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 
-const projects = await getCollection('projects');
-const projectItems = projects.sort((a, b) => a.data.weight - b.data.weight);
-const currentProjects = projectItems.filter(project => project.data.status === 'current');
-const shippedProjects = projectItems.filter(project => project.data.status === 'shipped');
-const selectedProjects = projectItems.filter(project => project.data.status === 'selected');
-const impactItems = (await getCollection('impact')).sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection('projects', ({ data }) => data.status !== 'hidden'))
+  .sort((a, b) => a.data.weight - b.data.weight)
+  .map(({ data }) => data);
+
+const atAmazon = (await getCollection('impact'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map(({ data }) => ({
+    title: data.title,
+    period: data.period,
+    description: data.summary,
+    // Profile and contribution index are already linked on this page.
+    links: data.proof.filter(({ url }) => !url.startsWith('https://www.linkedin.com/') &&
+      !projects.some(project => project.link === url)),
+  }));
+
+// Preserve bookmarks from the previous Work page, including its former Shipped section.
+const firstShipped = projects.find(project => project.status === 'shipped');
+const sections = [
+  { id: 'current-heading', title: 'Projects', items: projects.filter(project => project.section === 'projects') },
+  { id: 'impact-heading', title: 'At Amazon', items: atAmazon },
+  { id: 'selected-heading', title: 'Open source', items: projects.filter(project => project.section === 'open-source') },
+];
 ---
 
-<BaseLayout title="Work | Cameron Durham">
-  <header class="work-header">
-    <h1>Work</h1>
-  </header>
-
-  {currentProjects.length > 0 && (
-    <section class="section-block" aria-labelledby="current-heading">
-      <h2 id="current-heading">Current</h2>
-      <div class="tool-list current-projects">
-        {currentProjects.map(project => (
-          <article class="tool">
-            <h3>
-              {project.data.link ? (
-                <a href={project.data.link} target="_blank" rel="noopener noreferrer">{project.data.title}</a>
-              ) : (
-                project.data.title
-              )}
-            </h3>
-            {project.data.description && <p>{project.data.description}</p>}
-            {project.data.links.length > 0 && (
-              <p class="evidence-links">
-                {project.data.links.map((link, index) => (
-                  <>
-                    {index > 0 && <span aria-hidden="true"> · </span>}
-                    <a href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a>
-                  </>
-                ))}
-              </p>
-            )}
-          </article>
-        ))}
-      </div>
+<BaseLayout title="Work | Cameron Durham" description="My software projects, work on Amazon Seller Central and open source contributions.">
+  <h1>Work</h1>
+  {sections.map(section => section.items.length > 0 && (
+    <section aria-labelledby={section.id}>
+      <h2 id={section.id}>{section.title}</h2>
+      {section.items.map(item => (
+        <article>
+          <h3 id={item === firstShipped ? 'shipped-heading' : undefined}>
+            {'link' in item && item.link ? <a href={item.link}>{item.title}</a> : item.title}
+            {'period' in item && item.period && <time>{item.period}</time>}
+          </h3>
+          {item.description && <p>{item.description}</p>}
+          {item.links.length > 0 && (
+            <div class="references">
+              {item.links.map(({ label, url }) => <a href={url}>{label}</a>)}
+            </div>
+          )}
+        </article>
+      ))}
     </section>
-  )}
-
-  {impactItems.length > 0 && (
-    <section class="section-block" aria-labelledby="impact-heading">
-      <h2 id="impact-heading">Production impact</h2>
-      <div class="tool-list current-projects">
-        {impactItems.map(item => (
-          <article class="tool">
-            <h3>{item.data.title}</h3>
-            {item.data.period && <p class="period">{item.data.period}</p>}
-            <p>{item.data.summary}</p>
-            {item.data.proof.length > 0 && (
-              <p class="evidence-links">
-                {item.data.proof.map((link, index) => (
-                  <>
-                    {index > 0 && <span aria-hidden="true"> · </span>}
-                    <a href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a>
-                  </>
-                ))}
-              </p>
-            )}
-          </article>
-        ))}
-      </div>
-    </section>
-  )}
-
-  {shippedProjects.length > 0 && (
-    <section class="section-block" aria-labelledby="shipped-heading">
-      <h2 id="shipped-heading">Shipped work</h2>
-      <div class="tool-list current-projects">
-        {shippedProjects.map(project => (
-          <article class="tool">
-            <h3>
-              {project.data.link ? (
-                <a href={project.data.link} target="_blank" rel="noopener noreferrer">{project.data.title}</a>
-              ) : (
-                project.data.title
-              )}
-            </h3>
-            {project.data.description && <p>{project.data.description}</p>}
-            {project.data.links.length > 0 && (
-              <p class="evidence-links">
-                {project.data.links.map((link, index) => (
-                  <>
-                    {index > 0 && <span aria-hidden="true"> · </span>}
-                    <a href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a>
-                  </>
-                ))}
-              </p>
-            )}
-          </article>
-        ))}
-      </div>
-    </section>
-  )}
-
-  {selectedProjects.length > 0 && (
-    <section class="section-block" aria-labelledby="selected-heading">
-      <h2 id="selected-heading">Selected projects</h2>
-      <div class="tool-list">
-        {selectedProjects.map(project => (
-          <article class="tool">
-            <h3>
-              {project.data.link ? (
-                <a href={project.data.link} target="_blank" rel="noopener noreferrer">{project.data.title}</a>
-              ) : (
-                project.data.title
-              )}
-            </h3>
-            {project.data.description && <p>{project.data.description}</p>}
-            {project.data.links.length > 0 && (
-              <p class="evidence-links">
-                {project.data.links.map((link, index) => (
-                  <>
-                    {index > 0 && <span aria-hidden="true"> · </span>}
-                    <a href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a>
-                  </>
-                ))}
-              </p>
-            )}
-          </article>
-        ))}
-      </div>
-    </section>
-  )}
+  ))}
 </BaseLayout>
 
 <style>
-.work-header { margin: 2rem 0; }
-.work-header h1 { margin-top: 0; }
-.work-header h1::before,
-.section-block h2::before,
-.tool h3::before {
-  content: none;
-}
+section { margin-top: 3rem; }
+section:first-of-type { margin-top: 1.75rem; }
+h2, h3 { scroll-margin-top: 1.5rem; }
 
-.section-block {
-  margin: 2rem 0;
-}
-
-.section-block h2 {
-  border-bottom: 1px solid var(--border-color);
-  font-size: 1.15rem;
-  margin: 0 0 1rem;
-  padding-bottom: 0.5rem;
-}
-
-.tool-list {
-  display: grid;
-  gap: 1.5rem;
-}
-
-.tool h3 {
-  font-size: 1.05rem;
-  margin: 0 0 0.35rem;
-}
-
-.tool-list {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.current-projects {
-  grid-template-columns: 1fr;
-}
-
-.tool {
-  border-bottom: 1px solid var(--border-color);
-  padding-bottom: 1rem;
-}
-
-.tool p {
-  color: var(--text-1);
-  margin-bottom: 0;
-}
-
-.tool .period {
+h2 {
+  font: 0.9375rem/1.5 var(--sans);
   color: var(--text-2);
-  font-family: var(--mono-text-font);
-  font-size: 0.8rem;
-  margin-bottom: 0.25rem;
+  letter-spacing: normal;
+  margin: 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
 }
 
-.tool .evidence-links {
-  color: var(--text-1);
-  font-family: var(--mono-text-font);
-  font-size: 0.85rem;
+h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 1.65rem 0 0.35rem;
+}
+
+h3 time { flex-shrink: 0; }
+p { color: var(--text-1); margin: 0; text-wrap: pretty; }
+.references {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.2rem;
   margin-top: 0.5rem;
-}
-
-@media (max-width: 720px) {
-  .tool-list {
-    grid-template-columns: 1fr;
-  }
+  font: 0.875rem/1.6 var(--sans);
+  color: var(--text-1);
 }
 </style>

@@ -1,7 +1,7 @@
 ---
-title: "Kiro CLI: /chat new contribution"
+title: "A new chat in Kiro CLI"
 date: "2026-03-20"
-description: "Contributed /chat new so users can start a fresh conversation without restarting Kiro CLI, including support in the new terminal UI."
+description: "I added /chat new so you can start a conversation without restarting the CLI."
 weight: 0
 status: "shipped"
 links:

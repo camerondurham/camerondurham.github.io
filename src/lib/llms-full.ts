@@ -11,7 +11,7 @@ export function buildLlmsFullDocument(
   const parts = [
     '# u64.cam — full content (llms-full.txt)',
     '',
-    'Concatenated public markdown sources of u64.cam, the personal site of Cameron Durham.',
+    'Notes, photographs, projects and work summaries from u64.cam, the personal site of Cameron Durham.',
     'Generated at build time. Index and courtesy links: https://u64.cam/llms.txt',
     'Part of a transparent agent-traffic measurement experiment: requests for this file are visible in server analytics.',
     '',

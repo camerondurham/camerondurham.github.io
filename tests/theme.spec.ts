@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
-const light = 'rgb(250, 250, 250)';
-const dark = 'rgb(26, 26, 26)';
+const light = 'rgb(255, 255, 255)';
+const dark = 'rgb(23, 23, 23)';
 
 for (const system of ['light', 'dark'] as const) {
   test(`theme toggle overrides ${system} system preference and persists`, async ({ browser }) => {
@@ -39,7 +39,7 @@ test('theme works when storage is unavailable', async ({ browser }) => {
   await expect(page.locator('html')).toHaveCSS('background-color', dark);
   await page.getByRole('button', { name: 'Toggle dark mode' }).click();
   await expect(page.locator('html')).toHaveCSS('background-color', light);
-  await expect(page.locator('#theme-icon')).toHaveText('☾');
+  await expect(page.getByRole('button', { name: 'Toggle dark mode' })).toHaveAttribute('aria-pressed', 'false');
   await context.close();
 });
 

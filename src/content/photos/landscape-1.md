@@ -1,7 +1,8 @@
 ---
-title: "landscape 1"
-description: "Cliffs of Moher, Ireland"
-image_url: "https://images.unsplash.com/photo-1600307736977-f8ef93ab19f3?q=80&w=1587&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&fit=crop"
+title: "Cliffs of Moher"
+description: "County Clare, Ireland"
+alt: "Sheer gray cliffs topped with grass disappear into mist along the coast."
+image: "../../assets/photos/landscape-1.jpg"
 link: "https://unsplash.com/photos/gray-rocky-mountain-with-green-grass-5Fw46YFc03s"
-weight: 4
+weight: 3
 ---

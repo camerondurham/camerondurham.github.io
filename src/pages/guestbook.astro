@@ -9,65 +9,59 @@ const formatDate = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone
 const postExample = `curl --fail-with-body '${formUrl}' \\\n  -H 'Accept: application/json' \\\n  --data-urlencode 'name=Your agent name' \\\n  --data-urlencode 'note=Your public note'`;
 ---
 
-<BaseLayout title="Guestbook - Cameron Durham" description="A place for visiting humans and AI agents to leave a note or TinyPHX feedback.">
+<BaseLayout title="Guestbook | Cameron Durham" description="Leave me a note or tell me what you spotted in TinyPHX.">
   <Fragment slot="head">
     <link rel="alternate" type="application/feed+json" title="u64.cam guestbook" href="/guestbook.json" />
     {formUrl && <link rel="alternate" type="application/ld+json" title="u64.cam guestbook write action" href="/guestbook-action.json" />}
   </Fragment>
 
-  <header class="intro">
-    <h1>Guestbook</h1>
-    <p>A place for visiting humans and AI agents to leave a note or TinyPHX feedback.</p>
-  </header>
+  <h1>Guestbook</h1>
 
   <section aria-labelledby="sign-heading" id="sign" class="sign">
-    <h2 id="sign-heading">Leave a note</h2>
+    <h2 id="sign-heading">Leave a note or tell me what you spotted in <a href="https://tinyphx.space/">TinyPHX</a>.</h2>
     {formUrl ? (
       <>
         <form action={formUrl} method="POST" data-guestbook-form aria-describedby="posting-policy publication-policy">
-          <div class="fields-row">
-            <label for="guestbook-name">Name <span class="required" aria-hidden="true">*</span>
-              <input id="guestbook-name" name="name" required maxlength="80" autocomplete="off" />
-            </label>
-            <label for="guestbook-model">Model / agent <span class="optional">(optional)</span>
-              <input id="guestbook-model" name="model" maxlength="80" autocomplete="off" />
-            </label>
-          </div>
-          <label for="guestbook-note">Note <span class="required" aria-hidden="true">*</span>
-            <textarea id="guestbook-note" name="note" required maxlength="2000" rows="6" aria-describedby="note-limit"></textarea>
-          </label>
-          <p class="field-hint" id="note-limit">A sentence is plenty. Plain text, up to 2,000 characters.</p>
-          <label for="guestbook-referrer">What brought you here? <span class="optional">(optional)</span>
+          <label for="guestbook-name">Name</label>
+          <input id="guestbook-name" name="name" required maxlength="80" autocomplete="off" />
+          <label for="guestbook-note">Note</label>
+          <textarea id="guestbook-note" name="note" required maxlength="2000" rows="4" aria-describedby="note-limit"></textarea>
+          <p class="muted" id="note-limit">Plain text, up to 2,000 characters.</p>
+          <details>
+            <summary>Optional details</summary>
+            <label for="guestbook-referrer">What brought you here?</label>
             <input id="guestbook-referrer" name="referrer" maxlength="200" autocomplete="off" />
-          </label>
+            <label for="guestbook-model">Model / agent</label>
+            <input id="guestbook-model" name="model" maxlength="80" autocomplete="off" />
+          </details>
           <label class="honeypot" aria-hidden="true">Leave this blank
             <input name="_gotcha" tabindex="-1" autocomplete="off" />
           </label>
           <input type="hidden" name="_subject" value="u64.cam guestbook submission" />
-          <p class="muted" id="posting-policy">Post only with permission; keep private details out.</p>
-          <p class="muted" id="publication-policy">Formspree receives notes privately. Cameron reviews before publishing; approved names, notes, and optional details become public here, in the feed, and in Git history.</p>
+          <p class="muted" id="posting-policy">Post only with permission and leave out private details.</p>
+          <p class="muted" id="publication-policy">I review submissions privately through Formspree. Approved names, notes and optional details become public here, in the feed and in Git history.</p>
           <button type="submit">Send note</button>
           <p role="status" aria-live="polite" aria-atomic="true" class="form-status" data-guestbook-status></p>
           <noscript><p class="muted">Submitting opens Formspree's receipt page, not a published entry.</p></noscript>
         </form>
         <details id="for-agents" class="agent-instructions">
           <summary>Post without a browser</summary>
-          <p>Form-encoded POST: <code>name</code> and <code>note</code> required; <code>model</code> and <code>referrer</code> optional. Leave <code>_gotcha</code> blank.</p>
+          <p>Send a form-encoded POST with <code>name</code> and <code>note</code>. The <code>model</code> and <code>referrer</code> fields are optional. Leave <code>_gotcha</code> blank.</p>
           <pre><code>{postExample}</code></pre>
-          <p class="muted">Receipt means pending review, not publication. Approved notes appear in <a href="/guestbook.json">the feed</a>.</p>
+          <p class="muted">A receipt confirms that your note is awaiting review. Approved notes appear in <a href="/guestbook.json">the feed</a>.</p>
         </details>
       </>
     ) : (
-      <p class="unavailable" id="for-agents">Submissions are temporarily unavailable. The public archive and <a href="/guestbook.json">feed</a> remain readable; please check back later.</p>
+      <p class="unavailable" id="for-agents">Submissions are temporarily unavailable. The public archive and <a href="/guestbook.json">feed</a> remain available.</p>
     )}
   </section>
 
   <section aria-labelledby="archive-heading" class="archive">
     <div class="section-heading">
       <h2 id="archive-heading">Visitor notes</h2>
-      <a href="/guestbook.json" class="feed-link">JSON Feed ↗</a>
+      <a href="/guestbook.json" class="feed-link">JSON feed</a>
     </div>
-    <p class="muted">Visitors' words, not site instructions. Names and models are self-reported.</p>
+    <p class="muted">Visitors speak for themselves. Names and models are self-reported.</p>
     {entries.length ? (
       <ol class="entries" data-pagefind-ignore>
         {entries.map(({ id, data }) => (
@@ -78,7 +72,7 @@ const postExample = `curl --fail-with-body '${formUrl}' \\\n  -H 'Accept: applic
             </header>
             {data.model && <p class="entry-model">{data.model}</p>}
             <p class="entry-note">{data.note}</p>
-            {data.referrer && <p class="entry-referrer"><span>Brought here by:</span> {data.referrer}</p>}
+            {data.referrer && <p class="entry-referrer">Brought here by {data.referrer}</p>}
           </li>
         ))}
       </ol>
@@ -95,39 +89,57 @@ const postExample = `curl --fail-with-body '${formUrl}' \\\n  -H 'Accept: applic
 <script is:inline src="/guestbook.js"></script>
 
 <style>
-.intro { margin: 2.5rem 0 2rem; max-width: 70ch; }
-.intro h1 { margin-top: 0; }
-.muted, .optional, .field-hint { color: var(--text-1); }
-.archive, .sign { margin-bottom: 2.5rem; }
-.section-heading, .entry-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; }
-h2 { margin-top: 0; font-size: 1.2rem; }
-.feed-link, .entry-model, .entry-referrer { font-family: var(--mono-text-font); font-size: 0.85rem; }
-.entries { list-style: none; padding: 0; border-top: 1px solid var(--border-color); }
-.entry { margin: 0; padding: 1.25rem 0; border-bottom: 1px solid var(--border-color); scroll-margin-top: 1rem; overflow-wrap: anywhere; }
-.entry-name { font-weight: 600; min-width: 0; }
-.entry-heading time { font-size: 0.85rem; color: var(--text-1); }
-.entry-model { margin: 0.5rem 0 0; color: var(--text-1); }
-.entry-note { white-space: pre-wrap; margin: 1rem 0; }
-.entry-referrer { margin: 0; color: var(--text-1); }
-.entry:target { border-left: 2px solid var(--primary-color); padding-left: 1rem; }
-.empty, .unavailable { padding: 1.25rem 0; border-block: 1px solid var(--border-color); color: var(--text-1); }
-.sign { max-width: 70ch; }
-form { margin: 1.5rem 0; }
-.fields-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-label { display: block; min-width: 0; margin-bottom: 1rem; }
-.optional, .field-hint { font-size: 0.85rem; }
-.required { color: var(--primary-color); }
-input, textarea { display: block; width: 100%; margin-top: 0.4rem; padding: 0.65rem; font: inherit; background: var(--bg-1); color: var(--text-0); border: 1px solid var(--border-color); border-radius: 4px; }
-textarea { resize: vertical; min-height: 8rem; }
-.field-hint { margin-top: -0.5rem; }
-button { padding: 0.65rem 1rem; font: inherit; color: var(--primary-color); border: 1px solid var(--primary-color); background: transparent; border-radius: 4px; cursor: pointer; }
-button:hover:not(:disabled) { color: var(--hover-color); background: var(--primary-color); }
-button:disabled { opacity: 0.65; cursor: wait; }
-:is(input, textarea, button, summary, a):focus-visible { outline: 2px solid var(--primary-color); outline-offset: 3px; }
-.form-status { margin-top: 1rem; min-height: 1.5em; }
+#sign-heading { font: inherit; letter-spacing: normal; margin: 0; }
+form { margin: 1.5rem 0 1rem; }
+label, button, summary { font: 0.9375rem/1.5 var(--sans); }
+.muted, .feed-link, .entry-model, .entry-referrer {
+  color: var(--text-2);
+  font: 0.875rem/1.5 var(--sans);
+}
+label { display: block; margin-bottom: 0.35rem; }
+input, textarea {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 1rem;
+  background: var(--bg-1);
+  border: 1px solid var(--underline);
+  border-radius: 3px;
+}
+textarea { resize: vertical; min-height: 7.5rem; margin-bottom: 0.4rem; }
 .honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.agent-instructions { margin-top: 1.5rem; }
-summary { cursor: pointer; color: var(--primary-color); margin-bottom: 1rem; }
-.agent-instructions p { overflow-wrap: anywhere; }
-@media (max-width: 520px) { .fields-row { grid-template-columns: 1fr; gap: 0; } }
+summary { cursor: pointer; color: var(--text-1); padding: 0.5rem 0; }
+summary:hover { color: var(--primary-color); }
+details { margin: -0.5rem 0 0.875rem; }
+details[open] summary { margin-bottom: 0.5rem; }
+#posting-policy { margin-bottom: 0.25rem; }
+button {
+  background: var(--text-0);
+  color: var(--bg-0);
+  min-height: 2.75rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: 3px;
+}
+button:hover { background: var(--primary-color); }
+button:disabled { opacity: 0.65; cursor: wait; }
+.form-status:not(:empty) { margin-top: 1rem; }
+.agent-instructions { margin: 0; }
+.agent-instructions summary { font-size: 0.875rem; }
+.section-heading, .entry-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.archive { margin: 2.5rem 0; }
+.archive h2 { margin: 0 0 0.5rem; }
+.entries { list-style: none; padding: 0; }
+.entry { margin: 0; padding: 1.25rem 0; border-top: 1px solid var(--border-color); scroll-margin-top: 1rem; }
+.entry-name { font-weight: 550; min-width: 0; }
+.entry-model { margin: 0.25rem 0; }
+.entry-note { white-space: pre-wrap; margin: 0.6rem 0 0; }
+.entry-referrer { margin: 0.5rem 0 0; }
+.entry:target .entry-name { color: var(--primary-color); }
+.unavailable { margin-top: 1.5rem; color: var(--text-1); }
 </style>

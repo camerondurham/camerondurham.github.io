@@ -4,47 +4,30 @@ interface Props {
   scopePrefix?: string;
   resultLimit?: number;
 }
-
-const {
-  placeholder = 'Search...',
-  scopePrefix = '',
-  resultLimit = 5,
-} = Astro.props;
+const { placeholder = 'Search', scopePrefix = '', resultLimit = 5 } = Astro.props;
 ---
 
-<div
-  id="search"
-  class="search-container"
-  data-scope-prefix={scopePrefix}
-  data-result-limit={String(resultLimit)}
->
-  <input type="text" id="search-input" placeholder={placeholder} />
-  <div id="search-results"></div>
+<div id="search" role="search" hidden data-scope-prefix={scopePrefix} data-result-limit={resultLimit}>
+  <input type="search" id="search-input" aria-label={placeholder} placeholder={placeholder} autocomplete="off" />
+  <div id="search-results" aria-live="polite"></div>
 </div>
-
 <script is:inline src="/search.js"></script>
 
 <style>
-.search-container { margin-bottom: 1.5rem; }
-#search-input {
+input {
   width: 100%;
-  padding: 0.5rem;
-  font-size: 1rem;
-  border: 1px solid var(--border-color);
-  border-radius: 4px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--underline);
+  border-radius: 3px;
   background: var(--bg-1);
-  color: var(--text-0);
 }
-#search-results { margin-top: 0.5rem; }
-.search-result {
-  display: block;
-  padding: 0.5rem;
-  margin-bottom: 0.5rem;
-  background: var(--bg-1);
-  border-radius: 4px;
-  border-bottom: none !important;
+input::placeholder { color: var(--text-2); }
+#search-results :global(a) { display: block; text-decoration: none; margin-bottom: 1.5rem; }
+#search-results :global(strong) {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-decoration: underline 1px var(--underline);
+  text-underline-offset: 0.18em;
 }
-.search-result:hover { background: var(--primary-color); }
-.search-result p { font-size: 0.85rem; color: var(--text-1); margin: 0.25rem 0 0; }
-.search-result mark { background: var(--highlight-color); }
+#search-results :global(p) { color: var(--text-1); }
 </style>

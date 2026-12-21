@@ -1,8 +1,8 @@
 ---
-title: "Cluster Stability Remediation Eliminated Repeated SEV2s"
-order: 4
-period: "Amazon, 2025"
-summary: "Diagnosed infrastructure bottlenecks and implemented scaling/rate controls that stopped recurring customer-impacting incidents."
+title: "Keeping indexing stable"
+order: 3
+period: "2025"
+summary: "I tracked down a throughput bottleneck and changed how we scaled the clusters and limited writes. The recurring incidents stopped."
 scope: "OpenSearch clusters backing high-throughput marketplace indexing workloads."
 outcomes:
   - "Eliminated 12+ SEV2 incidents across a 6+ week window."
